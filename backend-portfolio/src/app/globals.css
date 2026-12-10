@@ -505,6 +505,33 @@ html:has(.spec-viewer[open]) { overflow: hidden; }
 }
 .spec-fig-link:hover { background: var(--blue); color: var(--paper); }
 
+/* Test report: measured numbers in the meta-grid idiom, with the command
+   that reproduces them printed underneath */
+.spec-measured { max-width: 640px; margin-bottom: 18px; }
+.spec-measured-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--faint);
+  margin-bottom: 8px;
+}
+.spec-measured dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--ink);
+}
+.spec-measured dl > div { padding: 10px 12px; border-right: 1px solid var(--rule); }
+.spec-measured dl > div:last-child { border-right: none; }
+.spec-measured dt {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 850;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--blue);
+}
+.spec-measured dd { font-size: 11px; line-height: 1.5; margin-top: 4px; }
+.spec-measured-note { font-size: 11px; line-height: 1.7; color: var(--faint); margin-top: 8px; }
+
 /* Drawing-notes block: the decisions behind the figure, numbered like the
    NOTES column on an engineering sheet */
 .spec-notes {
@@ -593,6 +620,18 @@ html:has(.spec-viewer[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .spec-clause { grid-template-columns: 40px 1fr; }
   .spec-avail-actions a { flex: 1 1 auto; }
+  .spec-measured dl { grid-template-columns: 1fr; }
+  .spec-measured dl > div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: baseline;
+    gap: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-measured dl > div:last-child { border-bottom: none; }
+  .spec-measured dt { font-size: 20px; }
+  .spec-measured dd { margin-top: 0; }
   .spec-nav-links { display: none; }
   .spec-nav-inner { padding-block: 10px; }
   .spec-switch button { min-width: 40px; min-height: 36px; }
