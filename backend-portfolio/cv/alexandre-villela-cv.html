@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Source of public/alexandre-villela-cv.pdf. Regenerate with the command in ../../CLAUDE.md.
+     Every claim here must match the site and the repos: no production claims without real users. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alexandre Villela, Backend Engineer, CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.36in 0.5in 0.3in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #1A1B1E; --blue: #2036C0; --faint: #55534C; --rule: #C9C6BB; }
+  body { font-family: "Archivo", sans-serif; font-size: 9pt; line-height: 1.3; color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; padding-bottom: 7pt; border-bottom: 1.4pt solid var(--ink); }
+  h1 { font-weight: 800; font-size: 25pt; line-height: 0.95; letter-spacing: -0.02em; word-spacing: 0.12em; text-transform: uppercase; }
+  .role { font-size: 10.5pt; font-weight: 600; margin-top: 4pt; }
+  .role span { color: var(--blue); }
+  .contact { font-family: "IBM Plex Mono", monospace; font-size: 7.9pt; line-height: 1.55; text-align: right; }
+
+  .summary { margin: 6pt 0 0; }
+
+  h2 { font-size: 8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin: 7pt 0 2pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid var(--rule); }
+
+  .item { margin-top: 4pt; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .item-title { font-weight: 800; font-size: 9.8pt; }
+  .item-title em { font-style: normal; font-weight: 500; }
+  .when { font-family: "IBM Plex Mono", monospace; font-size: 7.8pt; color: var(--faint); white-space: nowrap; }
+  .stack { font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; color: var(--faint); margin-top: 0.5pt; }
+  ul { margin: 2pt 0 0 11pt; }
+  li { margin-top: 0.8pt; padding-left: 1pt; }
+  li::marker { color: var(--blue); }
+
+  .skills { display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 10pt; margin-top: 3pt; }
+  .skills dt { font-weight: 800; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Alexandre Villela</h1>
+    <p class="role">Backend Engineer <span>/ open to remote backend and AI contracts</span></p>
+  </div>
+  <p class="contact">
+    Florianópolis, Brazil (UTC−3)<br>
+    <a href="mailto:ap.villela10@gmail.com">ap.villela10@gmail.com</a><br>
+    <a href="https://apvillela.github.io">apvillela.github.io</a><br>
+    <a href="https://github.com/apvillela">github.com/apvillela</a><br>
+    <a href="https://linkedin.com/in/alexandre-pereira-villela">linkedin.com/in/alexandre-pereira-villela</a>
+  </p>
+</header>
+
+<p class="summary">Backend engineer building async pipelines, serverless infrastructure and LLM agents. I design around failure: queues that redeliver instead of losing work, and agents whose output is checked before it is trusted.</p>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="item-head"><p class="item-title">VIP Promotora de Crédito <em>· Back-End Developer · credit fintech</em></p><p class="when">Oct 2025 – present</p></div>
+  <ul>
+    <li>Built a microservice and integration layer connecting the core monolith to an external partner's API; its architecture became the internal reference for the company's later microservice projects.</li>
+    <li>Cut a MongoDB query from 50 s to 3 s (94% faster), unblocking the whole team's daily workflow, and shipped a reusable FastAPI authentication and authorization package backed by AWS Cognito, adopted across services.</li>
+    <li>Owned the business rules of the company's AI customer self-service agent end to end: scoped, implemented and refactored them in production.</li>
+    <li>Built automated tests and benchmarks comparing LLMs on latency and answer quality, to improve answers while reducing AI cost.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><p class="item-title">Intelbras <em>· L3 Post-Sales Support Intern</em></p><p class="when">Jun 2025 – Sep 2025</p></div>
+  <ul>
+    <li>Wrote technical documentation for the Mibo Smart app (1M+ users), was the escalation point for hardware and software issues, and automated manual internal processes with AI workflows and MCP-based tooling.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="item-head"><p class="item-title">Decifra <em>· agent that answers questions about public-education admission notices</em></p><p class="when">Jul 2026</p></div>
+  <p class="stack">Python · Google ADK · Gemini · FastAPI · PostgreSQL (pgvector, PostGIS) · WhatsApp Cloud API</p>
+  <ul>
+    <li>Tech lead of a four-person team at the 1st Jornada Incubintech hackathon (28-day build, demo). Answers name their source section; out-of-corpus questions are refused.</li>
+    <li>Built the WhatsApp channel and the voice-note pipeline: questions in Portuguese, Spanish or Haitian Creole are answered in the language they were spoken.</li>
+    <li>Built the grounding eval (golden set plus <span class="mono">make eval</span>) and a coverage report over the answer log that measures how often answers cite a source or refuse.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><p class="item-title">Sentinel <em>· serverless lead-enrichment pipeline, open source</em></p><p class="when">2026</p></div>
+  <p class="stack">AWS Lambda · SQS · DynamoDB Streams · S3 Vectors · LangChain · Gemini · BigQuery · HubSpot</p>
+  <ul>
+    <li>An LLM agent gathers evidence from comparable profiles; a deterministic calculator sets the score, and wins whenever the two disagree.</li>
+    <li>Three ingress paths converge on one SQS queue with a dead-letter queue after 3 receives; DynamoDB Streams feed BigQuery and the CRM write-back independently. No static credentials: OIDC deploys, Workload Identity Federation to GCP.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short-video channel</em></p><p class="when">Dec 2026</p></div>
+  <p class="stack">Python · Cloudflare Workers · GitHub Actions · Claude Haiku · faster-whisper · ffmpeg</p>
+  <ul>
+    <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans the edit, and its JSON is validated in code, including a hard 40% cap on what it may cut.</li>
+    <li>A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again, so no video is ever half-edited; nothing posts without a human tap.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><p class="item-title">Halos <em>· community platform for Catholic parishes, deployed, pre-launch</em></p><p class="when">2026</p></div>
+  <p class="stack">TypeScript · Next.js · Firebase · Cloud Functions · Upstash Redis · Vercel</p>
+  <ul>
+    <li>Built solo: live feeds on Firestore listeners, fan-out and notifications in Cloud Functions, security rules scoping every read to the communities a member joined, and rate-limited writes through Upstash.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="item-head"><p class="item-title">IFSC, Instituto Federal de Santa Catarina <em>· Associate Degree in Systems Analysis and Development (in progress)</em></p><p class="when">2024 – Jun 2027</p></div>
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, SQL</dd>
+  <dt>Backend and data</dt><dd>FastAPI, Spring Boot, Next.js, PostgreSQL (pgvector, PostGIS), MongoDB, Redis, Firestore</dd>
+  <dt>Cloud and delivery</dt><dd>AWS (Lambda, SQS, DynamoDB, Cognito), GCP (BigQuery), Cloudflare Workers, Docker, GitHub Actions</dd>
+  <dt>AI</dt><dd>LLM agents and tool calling (Google ADK, LangChain), RAG, LLM evals, Gemini, Claude</dd>
+  <dt>Spoken</dt><dd>English: fluent (Cambridge C1) · Spanish: advanced · Portuguese: native</dd>
+  <dt>Extracurricular</dt><dd>Founded StorEZ, a P2P space-rental startup (2019, team of 5); Startup Highlight award at StartupJA, ACATE</dd>
+</dl>
+</body>
+</html>
