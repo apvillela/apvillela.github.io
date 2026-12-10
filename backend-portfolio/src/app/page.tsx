@@ -31,8 +31,7 @@ interface Shot {
 type Media =
   | { kind: "video"; videoId: string }
   | { kind: "shots"; shots: Shot[] }
-  | { kind: "diagram"; draw: "sentinel" | "postador" }   // drawn inline
-  | { kind: "none" };
+  | { kind: "diagram"; draw: "sentinel" | "postador" };   // drawn inline
 
 interface ProjectLink {
   kind: "SRC" | "LIVE";
@@ -65,15 +64,15 @@ const PROJECTS: Project[] = [
     },
     notes: {
       en: [
-        "Built by a team of four in 28 days for the 1st Jornada Incubintech hackathon (July 2026), and it runs as a demo. I led the team and built the WhatsApp channel, the voice-note pipeline and the grounding eval; my teammates built ingestion, hybrid retrieval and the Telegram channel.",
+        "Built by a team of four in 28 days for the 1st Jornada Incubintech hackathon (July 2026), and it runs as a demo. I led the team and built the WhatsApp channel, the voice-note pipeline and the grounding eval; my teammates built ingestion, the agent core, hybrid retrieval and the Telegram channel.",
         "Out-of-corpus questions get a refusal and the institution's official channel, never a guess. The demo wall logs every turn as cited or refused.",
-        "24 editais, 265 openings and 88 campuses indexed in Postgres with pgvector and PostGIS; recommendations weigh travel distance against the enrolment calendar.",
+        "24 editais, 265 openings and 69 campuses indexed in Postgres with pgvector and PostGIS; recommendations weigh travel distance against the enrolment calendar.",
         "Voice notes in Portuguese, Spanish or Haitian Creole are answered in the language they were spoken.",
       ],
       pt: [
-        "Feito por uma equipe de quatro em 28 dias para a 1ª Jornada Incubintech (julho de 2026), e roda como demo. Liderei a equipe e construí o canal de WhatsApp, o pipeline de áudio e a avaliação de grounding; meus colegas construíram a ingestão, a busca híbrida e o canal do Telegram.",
+        "Feito por uma equipe de quatro em 28 dias para a 1ª Jornada Incubintech (julho de 2026), e roda como demo. Liderei a equipe e construí o canal de WhatsApp, o pipeline de áudio e a avaliação de grounding; meus colegas construíram a ingestão, o núcleo do agente, a busca híbrida e o canal do Telegram.",
         "Perguntas fora do acervo recebem uma recusa e o canal oficial da instituição, nunca um chute. O painel da demo registra cada turno como citado ou recusado.",
-        "24 editais, 265 vagas e 88 campi indexados no Postgres com pgvector e PostGIS; as recomendações pesam a distância de deslocamento contra o calendário de matrícula.",
+        "24 editais, 265 vagas e 69 campi indexados no Postgres com pgvector e PostGIS; as recomendações pesam a distância de deslocamento contra o calendário de matrícula.",
         "Áudios em português, espanhol ou crioulo haitiano são respondidos no idioma em que foram falados.",
       ],
     },
@@ -167,13 +166,13 @@ const PROJECTS: Project[] = [
         "The model supplies the reasoning, never the score: the ReAct agent pulls comparable profiles from S3 Vectors, and if its answer disagrees with calculator_tool, the calculator wins.",
         "A HubSpot webhook, a scheduled reconciliation and a direct POST all land on one SQS queue, and both HubSpot paths share one mapping function, so a lead scores the same however it arrived.",
         "DynamoDB Streams feed BigQuery and the HubSpot write-back as independent consumers: a CRM outage never blocks analytics.",
-        "No static credentials: GitHub deploys over OIDC and AWS reaches GCP through Workload Identity Federation.",
+        "No long-lived cloud keys: GitHub deploys over OIDC and AWS reaches GCP through Workload Identity Federation; third-party API keys live in SSM SecureString.",
       ],
       pt: [
         "O modelo fornece o raciocínio, nunca a nota: o agente ReAct busca perfis comparáveis no S3 Vectors e, se a resposta dele discordar do calculator_tool, vale a calculadora.",
         "Webhook do HubSpot, reconciliação agendada e POST direto caem na mesma fila SQS, e os dois caminhos do HubSpot usam a mesma função de mapeamento, então o lead recebe a mesma nota venha de onde vier.",
         "O DynamoDB Streams alimenta o BigQuery e o write-back no HubSpot como consumidores independentes: o CRM fora do ar nunca trava o analytics.",
-        "Sem credenciais estáticas: o GitHub faz deploy via OIDC e a AWS acessa o GCP por Workload Identity Federation.",
+        "Sem chaves de nuvem de longa duração: o GitHub faz deploy via OIDC e a AWS acessa o GCP por Workload Identity Federation; as chaves de APIs de terceiros ficam no SSM SecureString.",
       ],
     },
     tools:   ["AWS Lambda", "SQS", "LangChain", "S3 Vectors"],
@@ -186,21 +185,21 @@ const PROJECTS: Project[] = [
     id:      "04",
     title:   "Postador",
     summary: {
-      en: "Video pipeline for my own short-video channel: I send a raw phone clip to a Telegram bot and get back a cut, captioned vertical edit, which goes to Instagram, TikTok and YouTube only after I tap Post.",
-      pt: "Pipeline de vídeo para o meu próprio canal de vídeos curtos: mando um clipe cru do celular para um bot do Telegram e recebo de volta uma edição vertical cortada e legendada, que só vai para Instagram, TikTok e YouTube depois que eu toco em Postar.",
+      en: "Video pipeline I built for my own short videos: I send a raw phone clip to a Telegram bot and get back a cut, captioned vertical edit; nothing reaches Instagram, TikTok or YouTube (via Buffer) until I tap Post. First cloud runs in December 2026, nothing published yet.",
+      pt: "Pipeline de vídeo que construí para os meus próprios vídeos curtos: mando um vídeo bruto do celular para um bot do Telegram e recebo de volta uma edição vertical cortada e legendada; nada chega ao Instagram, TikTok ou YouTube (via Buffer) antes de eu tocar em Postar. Primeiras execuções na nuvem em dezembro de 2026, nada publicado ainda.",
     },
     notes: {
       en: [
         "One Claude Haiku call per video plans the edit: title, caption, zooms and which retakes to drop. Its JSON is treated as untrusted input: indexes are range-checked, effects limited to known keys, and the 40% cut cap is enforced in code, not just asked for in the prompt.",
         "Hitting the model's usage limit defers the job instead of degrading it: it waits in Workers KV with the parsed reset time and a 15-minute cron dispatches it again, so a video is never half-edited.",
-        "The preview message is the state store: title and caption live in the Telegram caption that both the Python job and the Worker parse, so the Worker keeps no per-video state.",
-        "Voice is never cut: where the VAD hears speech but Whisper returned no words, that slice is transcribed again on its own, and if it is still empty the audio stays in, uncaptioned.",
+        "The preview message is the state store: title and caption live in the Telegram caption that both the Python job and the Worker parse, so no database holds a video's title or caption between preview and post.",
+        "Silence trimming doesn't eat speech Whisper missed: where the VAD hears speech but Whisper returned no words, that slice is transcribed again on its own, and if it is still empty the audio stays in, uncaptioned.",
       ],
       pt: [
         "Uma chamada ao Claude Haiku por vídeo planeja a edição: título, legenda, zooms e quais regravações tirar. O JSON dele é tratado como entrada não confiável: índices conferidos, efeitos limitados às chaves conhecidas, e o teto de 40% de corte é imposto no código, não só pedido no prompt.",
         "Bater o limite de uso do modelo adia o job em vez de degradá-lo: ele espera no Workers KV com o horário de reset e um cron de 15 minutos o dispara de novo, então nenhum vídeo sai editado pela metade.",
-        "A mensagem de preview é o próprio estado: título e legenda moram na legenda do Telegram, que o job em Python e o Worker leem, então o Worker não guarda estado por vídeo.",
-        "Voz nunca é cortada: onde o VAD ouve fala mas o Whisper não devolveu palavras, o trecho é transcrito de novo sozinho, e se continuar vazio o áudio fica, sem legenda.",
+        "A mensagem de preview é o próprio estado: título e legenda moram no texto da própria mensagem de preview, que o job em Python e o Worker leem, então nenhum banco guarda o título ou a legenda de um vídeo entre a prévia e a postagem.",
+        "O corte de silêncio não come fala que o Whisper pulou: onde o VAD ouve fala mas o Whisper não devolveu palavras, o trecho é transcrito de novo sozinho, e se continuar vazio o áudio fica, sem legenda.",
       ],
     },
     tools:   ["Cloudflare Workers", "GitHub Actions", "Claude Haiku", "faster-whisper", "ffmpeg"],
@@ -223,7 +222,7 @@ const ABOUT: T<string[]> = {
 
 const UI = {
   en: {
-    identity: "Identity", work: "Shipped work", contact: "Contact",
+    identity: "Identity", work: "Selected work", contact: "Contact",
     navIdentity: "IDENTITY", navWork: "WORK", navContact: "CONTACT",
     role: "ROLE", roleValue: "Backend Engineer", maintainer: "MAINTAINER",
     notes: "NOTES", plate: "PL.", shots: "screenshots", engNotes: "engineering notes",
@@ -236,7 +235,7 @@ const UI = {
     skip: "Skip to content", newTab: "opens in a new tab",
   },
   pt: {
-    identity: "Identidade", work: "Trabalho entregue", contact: "Contato",
+    identity: "Identidade", work: "Trabalhos selecionados", contact: "Contato",
     navIdentity: "IDENTIDADE", navWork: "TRABALHO", navContact: "CONTATO",
     role: "CARGO", roleValue: "Engenheiro Backend", maintainer: "MANTENEDOR",
     notes: "NOTAS", plate: "PR.", shots: "capturas de tela", engNotes: "notas de engenharia",
@@ -466,10 +465,7 @@ function ProjectMedia({ project, lang, t }: { project: Project; lang: Lang; t: C
   if (project.media.kind === "video") {
     return <YouTube videoId={project.media.videoId} title={project.title} />;
   }
-  if (project.media.kind === "diagram") {
-    return project.media.draw === "postador" ? <PostadorDiagram lang={lang} /> : <SentinelDiagram lang={lang} />;
-  }
-  return null;
+  return project.media.draw === "postador" ? <PostadorDiagram lang={lang} /> : <SentinelDiagram lang={lang} />;
 }
 
 /* Two-position switch set like the meta grid: hairline box, active cell inked. */
@@ -622,19 +618,19 @@ function SentinelDiagram({ lang }: { lang: Lang }) {
    boundaries, balloons keyed to its NOTES. */
 const PD = {
   en: {
-    aria: "Postador pipeline: a clip sent to a Telegram bot reaches a Cloudflare Worker, which dispatches a GitHub Actions job that downloads, transcribes, asks Claude Haiku for an edit plan, renders and sends a preview back. A tap on Post runs a second job that uploads through Buffer. A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again.",
+    aria: "Postador pipeline: a clip sent to a Telegram bot reaches a Cloudflare Worker, which dispatches a GitHub Actions job that downloads, transcribes, asks Claude Haiku for an edit plan, renders and sends a preview back. A tap on Post dispatches a second run that downloads the rendered video and uploads it through Buffer. A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again.",
     bot: "Telegram bot", secret: "secret header", allow: "one allowed chat", deferred: "deferred jobs",
     cron: "cron every 15 min", retry: "retry", dispatch: "dispatch", limit: "usage limit",
     plan: "edit plan", json: "JSON: title, caption, zooms, cuts", checked: "checked in code, cut ≤ 40%",
-    back: "sent back to Telegram", tap: "tap Post", post: "post job", after: "artifact uploaded after the tap",
+    back: "sent back to Telegram", tap: "tap Post", post: "post job", after: "downloads the run's artifact",
     title: "video pipeline", sheet: "SHEET 1/1",
   },
   pt: {
-    aria: "Pipeline do Postador: um clipe enviado a um bot do Telegram chega a um Cloudflare Worker, que dispara um job no GitHub Actions que baixa, transcreve, pede ao Claude Haiku um plano de edição, renderiza e devolve uma prévia. Um toque em Postar roda um segundo job que envia pelo Buffer. Um job que bate o limite de uso do modelo espera no Workers KV e um cron o dispara de novo.",
+    aria: "Pipeline do Postador: um clipe enviado a um bot do Telegram chega a um Cloudflare Worker, que dispara um job no GitHub Actions que baixa, transcreve, pede ao Claude Haiku um plano de edição, renderiza e devolve uma prévia. Um toque em Postar dispara uma segunda execução, que baixa o vídeo renderizado e o envia pelo Buffer. Um job que bate o limite de uso do modelo espera no Workers KV e um cron o dispara de novo.",
     bot: "bot do Telegram", secret: "header secreto", allow: "um único chat", deferred: "jobs adiados",
-    cron: "cron a cada 15 min", retry: "refaz", dispatch: "dispatch", limit: "limite de uso",
-    plan: "plano de edição", json: "JSON: título, legenda, zoom, cortes", checked: "checado no código, corte ≤ 40%",
-    back: "volta para o Telegram", tap: "toque em Postar", post: "job de postagem", after: "artefato enviado após o toque",
+    cron: "cron a cada 15 min", retry: "reenvia", dispatch: "dispatch", limit: "limite de uso",
+    plan: "plano de edição", json: "JSON: título, legenda, zoom, cortes", checked: "validado no código, corte ≤ 40%",
+    back: "volta para o Telegram", tap: "toque em Postar", post: "job de postagem", after: "baixa o artefato do run",
     title: "pipeline de vídeo", sheet: "FOLHA 1/1",
   },
 };
@@ -657,7 +653,7 @@ function PostadorDiagram({ lang }: { lang: Lang }) {
 
         {/* Cloudflare boundary */}
         <rect x="6" y="48" width="348" height="88" className="dg-zone" />
-        <text x="14" y="130" className="dg-zone-label">CLOUDFLARE</text>
+        <text x="92" y="130" className="dg-zone-label">CLOUDFLARE</text>
         <DgBox x={12}  y={64} w={140} h={52} title="webhook Worker" lines={[d.secret, d.allow]} />
         <DgBox x={208} y={64} w={140} h={52} title="Workers KV"     lines={[d.deferred, d.cron]} />
         <path d="M208 100 H154" className="dg-line dg-line--dashed" markerEnd="url(#pd-arrow)" />
@@ -790,7 +786,7 @@ export default function Home() {
                   <dd>
                     <p className="spec-avail-text">{t.availValue}</p>
                     <div className="spec-avail-actions">
-                      <a className="spec-avail-cv" href={CV_PATH} type="application/pdf">{t.cv}</a>
+                      <a className="spec-avail-cv" href={CV_PATH} type="application/pdf" hrefLang="en" download>{t.cv}</a>
                       <a href={`mailto:${ME.email}`}>{t.emailMe}</a>
                     </div>
                   </dd>
