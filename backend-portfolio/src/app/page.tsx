@@ -31,13 +31,17 @@ interface Shot {
 type Media =
   | { kind: "video"; videoId: string }
   | { kind: "shots"; shots: Shot[] }
-  | { kind: "diagram" }   // drawn inline, see SentinelDiagram
+  | { kind: "diagram"; draw: "sentinel" | "postador" }   // drawn inline
   | { kind: "none" };
 
 interface ProjectLink {
   kind: "SRC" | "LIVE";
   href: string;
 }
+
+/* Said plainly so no interview question is a surprise: nothing here claims
+   production use it does not have. */
+type Status = "HACKATHON" | "PRE-LAUNCH" | "OPEN SOURCE" | "PERSONAL TOOL";
 
 interface Project {
   id:       string;
@@ -47,7 +51,7 @@ interface Project {
   tools:    string[];
   links?:   ProjectLink[];
   media:    Media;
-  status?:  "PRODUCTION" | "OPEN SOURCE" | "ARCHIVED" | "WIP";
+  status?:  Status;
   year:     string;
 }
 
@@ -61,13 +65,15 @@ const PROJECTS: Project[] = [
     },
     notes: {
       en: [
+        "Built by a team of four in 28 days for the 1st Jornada Incubintech hackathon (July 2026), and it runs as a demo. I led the team and built the WhatsApp channel, the voice-note pipeline and the grounding eval; my teammates built ingestion, hybrid retrieval and the Telegram channel.",
         "Out-of-corpus questions get a refusal and the institution's official channel, never a guess. The demo wall logs every turn as cited or refused.",
-        "24 editais, 265 openings and 69 campuses indexed in Postgres with pgvector and PostGIS; recommendations weigh travel distance against the enrolment calendar.",
+        "24 editais, 265 openings and 88 campuses indexed in Postgres with pgvector and PostGIS; recommendations weigh travel distance against the enrolment calendar.",
         "Voice notes in Portuguese, Spanish or Haitian Creole are answered in the language they were spoken.",
       ],
       pt: [
+        "Feito por uma equipe de quatro em 28 dias para a 1ª Jornada Incubintech (julho de 2026), e roda como demo. Liderei a equipe e construí o canal de WhatsApp, o pipeline de áudio e a avaliação de grounding; meus colegas construíram a ingestão, a busca híbrida e o canal do Telegram.",
         "Perguntas fora do acervo recebem uma recusa e o canal oficial da instituição, nunca um chute. O painel da demo registra cada turno como citado ou recusado.",
-        "24 editais, 265 vagas e 69 campi indexados no Postgres com pgvector e PostGIS; as recomendações pesam a distância de deslocamento contra o calendário de matrícula.",
+        "24 editais, 265 vagas e 88 campi indexados no Postgres com pgvector e PostGIS; as recomendações pesam a distância de deslocamento contra o calendário de matrícula.",
         "Áudios em português, espanhol ou crioulo haitiano são respondidos no idioma em que foram falados.",
       ],
     },
@@ -107,6 +113,7 @@ const PROJECTS: Project[] = [
         },
       ],
     },
+    status:      "HACKATHON",
     year:        "2026",
   },
   {
@@ -145,7 +152,7 @@ const PROJECTS: Project[] = [
         },
       ],
     },
-    status:      "PRODUCTION",
+    status:      "PRE-LAUNCH",
     year:        "2026",
   },
   {
@@ -171,57 +178,46 @@ const PROJECTS: Project[] = [
     },
     tools:   ["AWS Lambda", "SQS", "LangChain", "S3 Vectors"],
     links:   [{ kind: "SRC", href: "https://github.com/apvillela/aws-ai-agent" }],
-    media:   { kind: "diagram" },
+    media:   { kind: "diagram", draw: "sentinel" },
+    status:  "OPEN SOURCE",
     year:    "2026",
   },
   {
     id:      "04",
-    title:   "Promo Bot",
+    title:   "Postador",
     summary: {
-      en: "Always-on watcher over four high-end storefronts, fanning sales out to two Telegram channels.",
-      pt: "Monitor sempre ligado sobre quatro lojas de alto padrão, distribuindo promoções para dois canais do Telegram.",
+      en: "Video pipeline for my own short-video channel: I send a raw phone clip to a Telegram bot and get back a cut, captioned vertical edit, which goes to Instagram, TikTok and YouTube only after I tap Post.",
+      pt: "Pipeline de vídeo para o meu próprio canal de vídeos curtos: mando um clipe cru do celular para um bot do Telegram e recebo de volta uma edição vertical cortada e legendada, que só vai para Instagram, TikTok e YouTube depois que eu toco em Postar.",
     },
     notes: {
       en: [
-        "Notifications leave through a Redis Streams consumer group: a process that dies mid-send redelivers on the next boot instead of losing the promo.",
-        "One adapter per storefront normalises the payload, so a retailer reshaping its JSON is a one-file fix that never reaches filtering, dedupe or notify.",
-        "Every watch tracks its own health: a source that starts failing says so instead of going quietly silent.",
+        "One Claude Haiku call per video plans the edit: title, caption, zooms and which retakes to drop. Its JSON is treated as untrusted input: indexes are range-checked, effects limited to known keys, and the 40% cut cap is enforced in code, not just asked for in the prompt.",
+        "Hitting the model's usage limit defers the job instead of degrading it: it waits in Workers KV with the parsed reset time and a 15-minute cron dispatches it again, so a video is never half-edited.",
+        "The preview message is the state store: title and caption live in the Telegram caption that both the Python job and the Worker parse, so the Worker keeps no per-video state.",
+        "Voice is never cut: where the VAD hears speech but Whisper returned no words, that slice is transcribed again on its own, and if it is still empty the audio stays in, uncaptioned.",
       ],
       pt: [
-        "As notificações saem por um consumer group do Redis Streams: um processo que morre no meio do envio reentrega no próximo boot em vez de perder a promoção.",
-        "Um adapter por loja normaliza o payload, então uma loja que muda o JSON vira correção de um arquivo só, que nunca chega a filtro, dedupe ou envio.",
-        "Cada monitor acompanha a própria saúde: uma fonte que começa a falhar avisa, em vez de ficar em silêncio.",
+        "Uma chamada ao Claude Haiku por vídeo planeja a edição: título, legenda, zooms e quais regravações tirar. O JSON dele é tratado como entrada não confiável: índices conferidos, efeitos limitados às chaves conhecidas, e o teto de 40% de corte é imposto no código, não só pedido no prompt.",
+        "Bater o limite de uso do modelo adia o job em vez de degradá-lo: ele espera no Workers KV com o horário de reset e um cron de 15 minutos o dispara de novo, então nenhum vídeo sai editado pela metade.",
+        "A mensagem de preview é o próprio estado: título e legenda moram na legenda do Telegram, que o job em Python e o Worker leem, então o Worker não guarda estado por vídeo.",
+        "Voz nunca é cortada: onde o VAD ouve fala mas o Whisper não devolveu palavras, o trecho é transcrito de novo sozinho, e se continuar vazio o áudio fica, sem legenda.",
       ],
     },
-    tools:   ["Python", "Redis Streams", "SQLite", "Docker"],
-    media: {
-      kind: "shots",
-      shots: [
-        {
-          src:     "/shots/promobot-telegram.webp",
-          label:   { en: "Telegram", pt: "Telegram" },
-          caption: {
-            en: "The men's Zara channel: each post carries the product photo, the sale price against the original, the discount and the sizes left.",
-            pt: "O canal masculino da Zara: cada post traz a foto do produto, o preço de promoção contra o original, o desconto e os tamanhos que restam.",
-          },
-          width:   552,
-          height:  880,
-        },
-      ],
-    },
-    status:  "PRODUCTION",
+    tools:   ["Cloudflare Workers", "GitHub Actions", "Claude Haiku", "faster-whisper", "ffmpeg"],
+    media:   { kind: "diagram", draw: "postador" },
+    status:  "PERSONAL TOOL",
     year:    "2026",
   },
 ];
 
 const ABOUT: T<string[]> = {
   en: [
-    "Backend engineer working across async pipelines, serverless infrastructure and LLM agents in production.",
-    "The common thread is designing around failure: messages that redeliver instead of vanish, agents that cite or refuse instead of guess, sources that report their own degradation.",
+    "Backend engineer building async pipelines, serverless infrastructure and LLM agents.",
+    "The common thread is designing around failure: messages that redeliver instead of vanish, agents that cite or refuse instead of guess, jobs that wait out a quota instead of shipping half-done.",
   ],
   pt: [
-    "Engenheiro backend trabalhando com pipelines assíncronos, infraestrutura serverless e agentes de LLM em produção.",
-    "O fio condutor é projetar em torno da falha: mensagens que são reentregues em vez de sumir, agentes que citam ou recusam em vez de chutar, fontes que reportam a própria degradação.",
+    "Engenheiro backend construindo pipelines assíncronos, infraestrutura serverless e agentes de LLM.",
+    "O fio condutor é projetar em torno da falha: mensagens que são reentregues em vez de sumir, agentes que citam ou recusam em vez de chutar, jobs que esperam a cota voltar em vez de entregar pela metade.",
   ],
 };
 
@@ -232,7 +228,9 @@ const UI = {
     role: "ROLE", roleValue: "Backend Engineer", maintainer: "MAINTAINER",
     notes: "NOTES", plate: "PL.", shots: "screenshots", engNotes: "engineering notes",
     links: { SRC: "SRC", LIVE: "LIVE" },
-    status: { PRODUCTION: "PRODUCTION", "OPEN SOURCE": "OPEN SOURCE", ARCHIVED: "ARCHIVED", WIP: "WIP" },
+    status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRE-LAUNCH", "OPEN SOURCE": "OPEN SOURCE", "PERSONAL TOOL": "PERSONAL TOOL" },
+    availability: "AVAILABILITY", availValue: "Open to remote backend/AI contracts",
+    cv: "Download CV (PDF)", emailMe: "Email me",
     enlarge: "Enlarge screenshot", close: "Close", pan: "Drag to pan",
     language: "Language", theme: "Theme", light: "Paper", dark: "Blueprint",
     skip: "Skip to content", newTab: "opens in a new tab",
@@ -243,7 +241,9 @@ const UI = {
     role: "CARGO", roleValue: "Engenheiro Backend", maintainer: "MANTENEDOR",
     notes: "NOTAS", plate: "PR.", shots: "capturas de tela", engNotes: "notas de engenharia",
     links: { SRC: "CÓDIGO", LIVE: "NO AR" },
-    status: { PRODUCTION: "EM PRODUÇÃO", "OPEN SOURCE": "OPEN SOURCE", ARCHIVED: "ARQUIVADO", WIP: "EM ANDAMENTO" },
+    status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRÉ-LANÇAMENTO", "OPEN SOURCE": "CÓDIGO ABERTO", "PERSONAL TOOL": "USO PRÓPRIO" },
+    availability: "DISPONIBILIDADE", availValue: "Aberto a contratos remotos de backend/IA",
+    cv: "Baixar CV em inglês (PDF)", emailMe: "Enviar e-mail",
     enlarge: "Ampliar captura", close: "Fechar", pan: "Arraste para mover",
     language: "Idioma", theme: "Tema", light: "Papel", dark: "Planta",
     skip: "Pular para o conteúdo", newTab: "abre em nova aba",
@@ -467,7 +467,7 @@ function ProjectMedia({ project, lang, t }: { project: Project; lang: Lang; t: C
     return <YouTube videoId={project.media.videoId} title={project.title} />;
   }
   if (project.media.kind === "diagram") {
-    return <SentinelDiagram lang={lang} />;
+    return project.media.draw === "postador" ? <PostadorDiagram lang={lang} /> : <SentinelDiagram lang={lang} />;
   }
   return null;
 }
@@ -618,18 +618,99 @@ function SentinelDiagram({ lang }: { lang: Lang }) {
   );
 }
 
+/* Postador on the same sheet idiom: Cloudflare and GitHub Actions as dashed
+   boundaries, balloons keyed to its NOTES. */
+const PD = {
+  en: {
+    aria: "Postador pipeline: a clip sent to a Telegram bot reaches a Cloudflare Worker, which dispatches a GitHub Actions job that downloads, transcribes, asks Claude Haiku for an edit plan, renders and sends a preview back. A tap on Post runs a second job that uploads through Buffer. A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again.",
+    bot: "Telegram bot", secret: "secret header", allow: "one allowed chat", deferred: "deferred jobs",
+    cron: "cron every 15 min", retry: "retry", dispatch: "dispatch", limit: "usage limit",
+    plan: "edit plan", json: "JSON: title, caption, zooms, cuts", checked: "checked in code, cut ≤ 40%",
+    back: "sent back to Telegram", tap: "tap Post", post: "post job", after: "artifact uploaded after the tap",
+    title: "video pipeline", sheet: "SHEET 1/1",
+  },
+  pt: {
+    aria: "Pipeline do Postador: um clipe enviado a um bot do Telegram chega a um Cloudflare Worker, que dispara um job no GitHub Actions que baixa, transcreve, pede ao Claude Haiku um plano de edição, renderiza e devolve uma prévia. Um toque em Postar roda um segundo job que envia pelo Buffer. Um job que bate o limite de uso do modelo espera no Workers KV e um cron o dispara de novo.",
+    bot: "bot do Telegram", secret: "header secreto", allow: "um único chat", deferred: "jobs adiados",
+    cron: "cron a cada 15 min", retry: "refaz", dispatch: "dispatch", limit: "limite de uso",
+    plan: "plano de edição", json: "JSON: título, legenda, zoom, cortes", checked: "checado no código, corte ≤ 40%",
+    back: "volta para o Telegram", tap: "toque em Postar", post: "job de postagem", after: "artefato enviado após o toque",
+    title: "pipeline de vídeo", sheet: "FOLHA 1/1",
+  },
+};
+
+function PostadorDiagram({ lang }: { lang: Lang }) {
+  const d = PD[lang];
+  return (
+    <div className="spec-diagram">
+      <svg viewBox="0 0 360 566" role="img" aria-label={d.aria}>
+        <defs>
+          <marker id="pd-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0 L8 4 L0 8 z" className="dg-arrowhead" />
+          </marker>
+        </defs>
+
+        <rect x="0.5" y="0.5" width="359" height="565" className="dg-frame" />
+
+        <text x="82" y="22" className="dg-ext">{d.bot}</text>
+        <path d="M82 28 V62" className="dg-line" markerEnd="url(#pd-arrow)" />
+
+        {/* Cloudflare boundary */}
+        <rect x="6" y="48" width="348" height="88" className="dg-zone" />
+        <text x="14" y="130" className="dg-zone-label">CLOUDFLARE</text>
+        <DgBox x={12}  y={64} w={140} h={52} title="webhook Worker" lines={[d.secret, d.allow]} />
+        <DgBox x={208} y={64} w={140} h={52} title="Workers KV"     lines={[d.deferred, d.cron]} />
+        <path d="M208 100 H154" className="dg-line dg-line--dashed" markerEnd="url(#pd-arrow)" />
+        <text x="181" y="94" className="dg-edge">{d.retry}</text>
+        <Balloon x={348} y={64} n={2} />
+
+        <path d="M82 116 V174" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <text x="88" y="150" className="dg-edge dg-edge--start">{d.dispatch}</text>
+
+        {/* GitHub Actions boundary */}
+        <rect x="6" y="156" width="348" height="296" className="dg-zone" />
+        <text x="14" y="446" className="dg-zone-label">GITHUB ACTIONS</text>
+
+        <DgBox x={24}  y={176} w={150} h={40} title="download"   lines={["Telethon MTProto"]} />
+        <DgBox x={186} y={176} w={150} h={40} title="transcribe" lines={["faster-whisper + VAD"]} />
+        <path d="M174 196 H184" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <Balloon x={186} y={176} n={4} />
+
+        <path d="M261 216 V234" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <DgBox x={24} y={236} w={312} h={56} title={`${d.plan} · Claude Haiku`} lines={[d.json, d.checked]} accent />
+        <Balloon x={306} y={236} n={1} />
+        <path d="M336 264 H346 V118" className="dg-line dg-line--dashed" markerEnd="url(#pd-arrow)" />
+        <text x="340" y="150" className="dg-edge dg-edge--end">{d.limit}</text>
+
+        <path d="M99 292 V310" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <DgBox x={24}  y={312} w={150} h={40} title="render"  lines={["ffmpeg 1080×1920"]} />
+        <DgBox x={186} y={312} w={150} h={40} title="preview" lines={[d.back]} />
+        <path d="M174 332 H184" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <Balloon x={336} y={312} n={3} />
+
+        <path d="M261 352 V390" className="dg-line dg-line--dashed" markerEnd="url(#pd-arrow)" />
+        <text x="267" y="375" className="dg-edge dg-edge--start">{d.tap}</text>
+        <DgBox x={24} y={392} w={312} h={40} title={d.post} lines={[d.after]} />
+
+        <path d="M180 432 V468" className="dg-line" markerEnd="url(#pd-arrow)" />
+        <DgBox x={90} y={470} w={180} h={40} title="Buffer" lines={["Instagram, TikTok, YouTube"]} />
+
+        {/* title block */}
+        <path d="M6 522 H354 V560 H6 Z M122 522 V560 M282 522 V560" className="dg-titleblock" />
+        <text x="16" y="545" className="dg-tb-name">POSTADOR</text>
+        <text x="132" y="545" className="dg-sub">{d.title}</text>
+        <text x="292" y="545" className="dg-sub">{d.sheet}</text>
+      </svg>
+    </div>
+  );
+}
+
 /* ============================================================
    PAGE
    ============================================================ */
 
-const STATUS_COLOR: Record<NonNullable<Project["status"]>, string> = {
-  PRODUCTION:    "var(--blue)",
-  "OPEN SOURCE": "var(--ink)",
-  ARCHIVED:      "var(--faint)",
-  WIP:           "var(--red)",
-};
-
 const SECTION_IDS = ["identity", "work", "contact"];
+const CV_PATH = "/alexandre-villela-cv.pdf";
 
 export default function Home() {
   const { lang, theme, pickLang, pickTheme } = usePrefs();
@@ -704,6 +785,16 @@ export default function Home() {
                   <dt>{t.maintainer}</dt>
                   <dd>{ME.handle}</dd>
                 </div>
+                <div className="spec-avail">
+                  <dt>{t.availability}</dt>
+                  <dd>
+                    <p className="spec-avail-text">{t.availValue}</p>
+                    <div className="spec-avail-actions">
+                      <a className="spec-avail-cv" href={CV_PATH} type="application/pdf">{t.cv}</a>
+                      <a href={`mailto:${ME.email}`}>{t.emailMe}</a>
+                    </div>
+                  </dd>
+                </div>
               </dl>
             </div>
           </header>
@@ -736,11 +827,7 @@ export default function Home() {
                   <figcaption className="spec-fig-caption">
                     <span className="spec-fig-num">FIG. {p.id}</span>
                     <h3 className="spec-fig-title">{p.title}</h3>
-                    {p.status && (
-                      <span className="spec-status" style={{ color: STATUS_COLOR[p.status] }}>
-                        {t.status[p.status]}
-                      </span>
-                    )}
+                    {p.status && <span className="spec-status">{t.status[p.status]}</span>}
                     {p.links?.map((l) => (
                       <a key={l.href} className="spec-fig-link" href={l.href} target="_blank" rel="noreferrer">
                         {t.links[l.kind]} <span aria-hidden="true">↗</span>
@@ -809,7 +896,7 @@ export default function Home() {
 
         </main>
 
-        <footer className="spec-footer">APV/PORTFOLIO · REV. 2026.10</footer>
+        <footer className="spec-footer">APV/PORTFOLIO · REV. 2026.12</footer>
       </div>
     </div>
   );
