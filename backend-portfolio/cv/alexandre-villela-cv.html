@@ -7,8 +7,13 @@
 <title>Alexandre Villela, Backend Engineer, CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=block" rel="stylesheet">
 <style>
+  /* static Archivo instances: Chrome embeds a variable font as Type 3, which some ATS read badly */
+  @font-face { font-family: "Archivo"; font-weight: 400; font-display: block; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/files/archivo-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Archivo"; font-weight: 500; font-display: block; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/files/archivo-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Archivo"; font-weight: 600; font-display: block; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/files/archivo-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Archivo"; font-weight: 800; font-display: block; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/files/archivo-latin-800-normal.woff2) format("woff2"); }
   @page { size: Letter; margin: 0.36in 0.5in 0.3in; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --ink: #1A1B1E; --blue: #2036C0; --faint: #55534C; --rule: #C9C6BB; }
@@ -24,7 +29,7 @@
 
   .summary { margin: 6pt 0 0; }
 
-  h2 { font-size: 8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin: 7pt 0 2pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid var(--rule); }
+  h2 { font-size: 8pt; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); margin: 7pt 0 2pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid var(--rule); }
 
   .item { margin-top: 4pt; break-inside: avoid; }
   .item-head { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
@@ -63,23 +68,23 @@
   <ul>
     <li>Built a microservice and integration layer connecting the core monolith to an external partner's API; its architecture became the internal reference for the company's later microservice projects.</li>
     <li>Cut a MongoDB query from 50 s to 3 s (94% faster), unblocking the whole team's daily workflow, and shipped a reusable FastAPI authentication and authorization package backed by AWS Cognito, adopted across services.</li>
-    <li>Owned the business rules of the company's AI customer self-service agent end to end: scoped, implemented and refactored them in production.</li>
+    <li>Owned several business rules of the company's AI customer self-service agent end to end: scoped, implemented and refactored them in production.</li>
     <li>Built automated tests and benchmarks comparing LLMs on latency and answer quality, to improve answers while reducing AI cost.</li>
   </ul>
 </div>
 <div class="item">
   <div class="item-head"><p class="item-title">Intelbras <em>· L3 Post-Sales Support Intern</em></p><p class="when">Jun 2025 – Sep 2025</p></div>
   <ul>
-    <li>Wrote technical documentation for the Mibo Smart app (1M+ users), was the escalation point for hardware and software issues, and automated manual internal processes with AI workflows and MCP-based tooling.</li>
+    <li>Wrote technical documentation for the Mibo Smart app (1M+ downloads), was the escalation point for hardware and software issues, and automated manual internal processes with AI workflows and MCP-based tooling.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
 <div class="item">
-  <div class="item-head"><p class="item-title">Decifra <em>· agent that answers questions about public-education admission notices</em></p><p class="when">Jul 2026</p></div>
+  <div class="item-head"><p class="item-title">Decifra <em>· agent that answers questions about public-education admission notices</em></p><p class="when">Jul – Aug 2026</p></div>
   <p class="stack">Python · Google ADK · Gemini · FastAPI · PostgreSQL (pgvector, PostGIS) · WhatsApp Cloud API</p>
   <ul>
-    <li>Tech lead of a four-person team at the 1st Jornada Incubintech hackathon (28-day build, demo). Answers name their source section; out-of-corpus questions are refused.</li>
+    <li>Tech lead of a four-person team at the 1st Jornada Incubintech hackathon (28-day build, demo); teammates built ingestion and the agent core. Answers name their source section; out-of-corpus questions are refused.</li>
     <li>Built the WhatsApp channel and the voice-note pipeline: questions in Portuguese, Spanish or Haitian Creole are answered in the language they were spoken.</li>
     <li>Built the grounding eval (golden set plus <span class="mono">make eval</span>) and a coverage report over the answer log that measures how often answers cite a source or refuse.</li>
   </ul>
@@ -89,11 +94,11 @@
   <p class="stack">AWS Lambda · SQS · DynamoDB Streams · S3 Vectors · LangChain · Gemini · BigQuery · HubSpot</p>
   <ul>
     <li>An LLM agent gathers evidence from comparable profiles; a deterministic calculator sets the score, and wins whenever the two disagree.</li>
-    <li>Three ingress paths converge on one SQS queue with a dead-letter queue after 3 receives; DynamoDB Streams feed BigQuery and the CRM write-back independently. No static credentials: OIDC deploys, Workload Identity Federation to GCP.</li>
+    <li>Three ingress paths converge on one SQS queue with a dead-letter queue after 3 receives; DynamoDB Streams feed BigQuery and the CRM write-back independently. No long-lived cloud keys: OIDC deploys, Workload Identity Federation to GCP.</li>
   </ul>
 </div>
 <div class="item">
-  <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short-video channel</em></p><p class="when">Dec 2026</p></div>
+  <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short videos, nothing published yet</em></p><p class="when">Dec 2026</p></div>
   <p class="stack">Python · Cloudflare Workers · GitHub Actions · Claude Haiku · faster-whisper · ffmpeg</p>
   <ul>
     <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans the edit, and its JSON is validated in code, including a hard 40% cap on what it may cut.</li>
