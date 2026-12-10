@@ -52,6 +52,8 @@ interface Project {
   media:    Media;
   status?:  Status;
   year:     string;
+  measured?: { value: string; label: T<string> }[];   // test report, with how to reproduce
+  measuredNote?: T<string>;
 }
 
 const PROJECTS: Project[] = [
@@ -111,6 +113,15 @@ const PROJECTS: Project[] = [
           height:  1100,
         },
       ],
+    },
+    measured: [
+      { value: "54.3%", label: { en: "of logged answers cite a source", pt: "das respostas registradas citam uma fonte" } },
+      { value: "85.1%", label: { en: "cite a source or refuse", pt: "citam uma fonte ou recusam" } },
+      { value: "14/15", label: { en: "golden-set questions pass, in two runs", pt: "perguntas do conjunto de teste passam, em duas rodadas" } },
+    ],
+    measuredNote: {
+      en: "Read from the demo's answer log on 5 Aug 2026, small talk included in the total; the golden set is 15 hand-written questions. Reproduce with make coverage and make eval.",
+      pt: "Lido do log de respostas da demo em 5 ago. 2026, com conversa fiada incluída no total; o conjunto de teste tem 15 perguntas escritas à mão. Reproduza com make coverage e make eval.",
     },
     status:      "HACKATHON",
     year:        "2026",
@@ -225,7 +236,7 @@ const UI = {
     identity: "Identity", work: "Selected work", contact: "Contact",
     navIdentity: "IDENTITY", navWork: "WORK", navContact: "CONTACT",
     role: "ROLE", roleValue: "Backend Engineer", maintainer: "MAINTAINER",
-    notes: "NOTES", plate: "PL.", shots: "screenshots", engNotes: "engineering notes",
+    notes: "NOTES", measured: "MEASURED", plate: "PL.", shots: "screenshots", engNotes: "engineering notes",
     links: { SRC: "SRC", LIVE: "LIVE" },
     status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRE-LAUNCH", "OPEN SOURCE": "OPEN SOURCE", "PERSONAL TOOL": "PERSONAL TOOL" },
     availability: "AVAILABILITY", availValue: "Open to remote backend/AI contracts",
@@ -238,7 +249,7 @@ const UI = {
     identity: "Identidade", work: "Trabalhos selecionados", contact: "Contato",
     navIdentity: "IDENTIDADE", navWork: "TRABALHO", navContact: "CONTATO",
     role: "CARGO", roleValue: "Engenheiro Backend", maintainer: "MANTENEDOR",
-    notes: "NOTAS", plate: "PR.", shots: "capturas de tela", engNotes: "notas de engenharia",
+    notes: "NOTAS", measured: "MEDIDO", plate: "PR.", shots: "capturas de tela", engNotes: "notas de engenharia",
     links: { SRC: "CÓDIGO", LIVE: "NO AR" },
     status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRÉ-LANÇAMENTO", "OPEN SOURCE": "CÓDIGO ABERTO", "PERSONAL TOOL": "USO PRÓPRIO" },
     availability: "DISPONIBILIDADE", availValue: "Aberto a contratos remotos de backend/IA",
@@ -837,6 +848,20 @@ export default function Home() {
                     <div>
                       {solo && <p className="spec-plate-note">{solo.caption[lang]}</p>}
                       <p className="spec-fig-desc">{p.summary[lang]}</p>
+                      {p.measured && (
+                        <div className="spec-measured">
+                          <p className="spec-measured-head">{t.measured}</p>
+                          <dl>
+                            {p.measured.map((m) => (
+                              <div key={m.value}>
+                                <dt>{lang === "pt" ? m.value.replace(".", ",") : m.value}</dt>
+                                <dd>{m.label[lang]}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                          {p.measuredNote && <p className="spec-measured-note">{p.measuredNote[lang]}</p>}
+                        </div>
+                      )}
                       <ol className="spec-notes" data-label={t.notes} aria-label={`${p.title}: ${t.engNotes}`}>
                         {p.notes[lang].map((n, i) => (
                           <li key={i}>
