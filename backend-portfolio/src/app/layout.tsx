@@ -16,7 +16,7 @@ const archivo = Archivo({
 });
 
 const DESCRIPTION =
-  "Backend engineer working across async pipelines, serverless infrastructure and LLM agents in production.";
+  "Backend engineer building async pipelines, serverless infrastructure and LLM agents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://apvillela.github.io"),
