@@ -62,7 +62,6 @@ a, button { scroll-margin-top: 72px; }
   --paper:  #E9E7E0;
   --ink:    #1A1B1E;
   --blue:   #2036C0;
-  --red:    #B3311F;
   --rule:   #C9C6BB;
   --faint:  #5F5D55;
   --plate:  #DFDCD3;
@@ -79,7 +78,6 @@ a, button { scroll-margin-top: 72px; }
   --paper:  #0F1D36;
   --ink:    #E6EAF2;
   --blue:   #8DB4FF;
-  --red:    #FF8C78;
   --rule:   #2B3C5E;
   --faint:  #8A97B2;
   --plate:  #142443;
@@ -169,7 +167,7 @@ body { background: #E9E7E0; }
 
 .spec-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: 1fr 1fr;
   max-width: 560px;
   border: 1px solid var(--ink);
   font-size: 11px;
@@ -182,6 +180,34 @@ body { background: #E9E7E0; }
 .spec-meta > div:last-child { border-right: none; }
 .spec-meta dt { color: var(--faint); font-size: 10px; letter-spacing: 0.2em; margin-bottom: 4px; }
 .spec-meta dd { color: var(--ink); font-weight: 600; }
+.spec-meta > div:nth-child(2) { border-right: none; }
+
+/* Availability spans the title block: the one line a recruiter needs, inked
+   in the revision blue, with the CV and an email one tap away */
+.spec-avail { grid-column: 1 / -1; border-top: 1px solid var(--ink); }
+.spec-meta .spec-avail-text {
+  color: var(--blue);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.spec-avail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.spec-avail-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.spec-avail-actions a:hover { background: var(--ink); color: var(--paper); }
+.spec-avail-actions .spec-avail-cv { background: var(--ink); color: var(--paper); }
+.spec-avail-actions .spec-avail-cv:hover { background: var(--blue); border-color: var(--blue); }
+.spec-avail-actions a:focus-visible { outline-color: var(--ink); }
 
 .spec-sec {
   scroll-margin-top: 56px;
@@ -529,6 +555,7 @@ html:has(.spec-viewer[open]) { overflow: hidden; }
 }
 
 .spec-status {
+  color: var(--ink);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -565,6 +592,7 @@ html:has(.spec-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 640px) {
   .spec-clause { grid-template-columns: 40px 1fr; }
+  .spec-avail-actions a { flex: 1 1 auto; }
   .spec-nav-links { display: none; }
   .spec-nav-inner { padding-block: 10px; }
   .spec-switch button { min-width: 40px; min-height: 36px; }
