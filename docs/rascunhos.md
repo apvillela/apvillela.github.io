@@ -1,6 +1,6 @@
 # Rascunhos (nada aplicado em conta nenhuma)
 
-Texto público em inglês, notas em português. Toda afirmação aqui já está no site ou no CV.
+Texto público em inglês, notas em português. Nenhuma afirmação nova: tudo aqui já está no site ou no CV.
 
 ## 1. Título do CV: escolher 1 de 3
 
@@ -13,12 +13,6 @@ Vai na linha abaixo do nome em `backend-portfolio/cv/alexandre-villela-cv.html` 
 | C | `Python Backend Engineer, serverless and LLM agents` | Para vagas que pedem "Python developer" pelo nome. |
 
 Depois de escolher: trocar a linha, regenerar o PDF (comando no `CLAUDE.md`) e conferir `pdfinfo` com Pages: 1.
-
-### A confirmar antes de mandar o CV a alguém
-
-- Cargo exato no emprego atual: [a confirmar]
-- Mês de conclusão da graduação no IFSC (o CV diz Jun 2027): [a confirmar]
-- Fonte do "1M+ downloads" do app Mibo Smart: [a confirmar]
 
 ## 2. Frase única (GitHub e LinkedIn)
 

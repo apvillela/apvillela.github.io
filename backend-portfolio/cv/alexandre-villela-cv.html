@@ -84,7 +84,7 @@
   <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short videos; I am its only user, nothing published yet</em></p><p class="when">Dec 2026</p></div>
   <p class="stack">Python · Cloudflare Workers · GitHub Actions · Claude Haiku · faster-whisper · ffmpeg</p>
   <ul>
-    <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans it and its JSON is validated in code (hard 40% cap on cuts); spoken Bible references are checked against the passage read.</li>
+    <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans it and its JSON is validated in code (hard 40% cap on cuts); Bible references are flagged when the passage read doesn't match (synthetic clips so far).</li>
     <li>A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again, so no video is ever half-edited; nothing posts without a human tap.</li>
   </ul>
 </div>
