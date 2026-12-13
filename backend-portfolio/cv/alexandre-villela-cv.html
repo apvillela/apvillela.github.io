@@ -81,6 +81,14 @@
 
 <h2>Projects</h2>
 <div class="item">
+  <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short videos; I am its only user, nothing published yet</em></p><p class="when">Dec 2026</p></div>
+  <p class="stack">Python · Cloudflare Workers · GitHub Actions · Claude Haiku · faster-whisper · ffmpeg</p>
+  <ul>
+    <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans it and its JSON is validated in code (hard 40% cap on cuts); Bible references are flagged when the passage read doesn't match (synthetic clips so far).</li>
+    <li>A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again, so no video is ever half-edited; nothing posts without a human tap.</li>
+  </ul>
+</div>
+<div class="item">
   <div class="item-head"><p class="item-title">Decifra <em>· agent that answers questions about public-education admission notices</em></p><p class="when">Jul – Aug 2026</p></div>
   <p class="stack">Python · Google ADK · Gemini · FastAPI · PostgreSQL (pgvector, PostGIS) · WhatsApp Cloud API</p>
   <ul>
@@ -95,14 +103,6 @@
   <ul>
     <li>An LLM agent gathers evidence from comparable profiles; a deterministic calculator sets the score, and wins whenever the two disagree.</li>
     <li>Three ingress paths converge on one SQS queue with a dead-letter queue after 3 receives; DynamoDB Streams feed BigQuery and the CRM write-back independently. No long-lived cloud keys: OIDC deploys, Workload Identity Federation to GCP.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="item-head"><p class="item-title">Postador <em>· video pipeline for my own short videos, nothing published yet</em></p><p class="when">Dec 2026</p></div>
-  <p class="stack">Python · Cloudflare Workers · GitHub Actions · Claude Haiku · faster-whisper · ffmpeg</p>
-  <ul>
-    <li>A clip sent to a Telegram bot is transcribed, cut and captioned into a vertical edit; one Claude call plans the edit, and its JSON is validated in code, including a hard 40% cap on what it may cut.</li>
-    <li>A job that hits the model's usage limit waits in Workers KV and a cron dispatches it again, so no video is ever half-edited; nothing posts without a human tap.</li>
   </ul>
 </div>
 <div class="item">
