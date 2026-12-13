@@ -99,6 +99,43 @@ body { background: #E9E7E0; }
   border-inline: 1px solid var(--rule);
 }
 
+/* Availability band: the sheet's revision strip, one tap to email */
+.spec-hire {
+  display: block;
+  background: var(--blue);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.spec-hire-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.spec-hire-text { display: flex; align-items: center; gap: 10px; font-weight: 600; text-wrap: balance; }
+.spec-hire-text::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: currentColor;
+}
+.spec-hire-action {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.spec-hire:hover { background: var(--ink); }
+.spec-hire:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
 .spec-nav {
   position: sticky;
   top: 0;
