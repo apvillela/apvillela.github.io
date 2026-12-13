@@ -57,6 +57,36 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id:      "01",
+    title:   "Postador",
+    summary: {
+      en: "Video pipeline I built for my own short videos, and so far I am its only user: I send a raw phone clip to a Telegram bot and get back a cut, captioned vertical edit; nothing reaches Instagram, TikTok or YouTube (via Buffer) until I tap Post. First cloud runs in December 2026, nothing published yet.",
+      pt: "Pipeline de vídeo que construí para os meus próprios vídeos curtos, e por enquanto o único usuário sou eu: mando um vídeo bruto do celular para um bot do Telegram e recebo de volta uma edição vertical cortada e legendada; nada chega ao Instagram, TikTok ou YouTube (via Buffer) antes de eu tocar em Postar. Primeiras execuções na nuvem em dezembro de 2026, nada publicado ainda.",
+    },
+    notes: {
+      en: [
+        "One Claude Haiku call per video plans the edit: title, caption, zooms and which retakes to drop. Its JSON is treated as untrusted input: indexes are range-checked, effects limited to known keys, and the 40% cut cap is enforced in code, not just asked for in the prompt.",
+        "Hitting the model's usage limit defers the job instead of degrading it: it waits in Workers KV with the parsed reset time and a 15-minute cron dispatches it again, so a video is never half-edited.",
+        "The preview message is the state store: title and caption live in the Telegram caption that both the Python job and the Worker parse, so no database holds a video's title or caption between preview and post.",
+        "Silence trimming doesn't eat speech Whisper missed: where the VAD hears speech but Whisper returned no words, that slice is transcribed again on its own, and if it is still empty the audio stays in, uncaptioned.",
+        "Scripture-aware captions: a spoken reference like “Filipenses quatro treze” is written as “Filipenses 4:13”, the passage read after it is matched against a public-domain Bible, and a mismatch is flagged in the preview, never in the post. Checked on synthetic voice clips so far.",
+        "A multi-user mode is built and tested but not deployed: an allowlist, and a per-user queue on disk written before Telegram updates are acknowledged, so a restart resumes every video instead of losing it.",
+      ],
+      pt: [
+        "Uma chamada ao Claude Haiku por vídeo planeja a edição: título, legenda, zooms e quais regravações tirar. O JSON dele é tratado como entrada não confiável: índices conferidos, efeitos limitados às chaves conhecidas, e o teto de 40% de corte é imposto no código, não só pedido no prompt.",
+        "Bater o limite de uso do modelo adia o job em vez de degradá-lo: ele espera no Workers KV com o horário de reset e um cron de 15 minutos o dispara de novo, então nenhum vídeo sai editado pela metade.",
+        "A mensagem de preview é o próprio estado: título e legenda moram no texto da própria mensagem de preview, que o job em Python e o Worker leem, então nenhum banco guarda o título ou a legenda de um vídeo entre a prévia e a postagem.",
+        "O corte de silêncio não come fala que o Whisper pulou: onde o VAD ouve fala mas o Whisper não devolveu palavras, o trecho é transcrito de novo sozinho, e se continuar vazio o áudio fica, sem legenda.",
+        "Legenda que entende a Bíblia: uma referência falada como “Filipenses quatro treze” vira “Filipenses 4:13”, o trecho lido em seguida é comparado com uma Bíblia em domínio público, e a divergência aparece como alerta na prévia, nunca no post. Por enquanto conferido só com áudios de voz sintética.",
+        "Um modo multiusuário está pronto e testado, mas não está no ar: lista de usuários autorizados e uma fila em disco por usuário, gravada antes de confirmar as atualizações do Telegram, então um reinício retoma cada vídeo em vez de perdê-lo.",
+      ],
+    },
+    tools:   ["Cloudflare Workers", "GitHub Actions", "Claude Haiku", "faster-whisper", "ffmpeg"],
+    media:   { kind: "diagram", draw: "postador" },
+    status:  "PERSONAL TOOL",
+    year:    "2026",
+  },
+  {
+    id:      "02",
     title:   "Decifra",
     summary: {
       en: "Conversational agent that reads Brazilian public-education editais and answers over WhatsApp and Telegram; every answer names the document and section it came from.",
@@ -116,7 +146,7 @@ const PROJECTS: Project[] = [
     year:        "2026",
   },
   {
-    id:      "02",
+    id:      "03",
     title:   "Halos",
     summary: {
       en: "Community platform for Catholic parishes: members post from a Mass, a rosary or a study group, and the feed threads it all inside the right community.",
@@ -155,7 +185,7 @@ const PROJECTS: Project[] = [
     year:        "2026",
   },
   {
-    id:      "03",
+    id:      "04",
     title:   "Sentinel",
     summary: {
       en: "Serverless lead-enrichment pipeline on AWS, wired into HubSpot: an LLM agent gathers the evidence, a deterministic scorer sets the number.",
@@ -179,32 +209,6 @@ const PROJECTS: Project[] = [
     links:   [{ kind: "SRC", href: "https://github.com/apvillela/aws-ai-agent" }],
     media:   { kind: "diagram", draw: "sentinel" },
     status:  "OPEN SOURCE",
-    year:    "2026",
-  },
-  {
-    id:      "04",
-    title:   "Postador",
-    summary: {
-      en: "Video pipeline I built for my own short videos: I send a raw phone clip to a Telegram bot and get back a cut, captioned vertical edit; nothing reaches Instagram, TikTok or YouTube (via Buffer) until I tap Post. First cloud runs in December 2026, nothing published yet.",
-      pt: "Pipeline de vídeo que construí para os meus próprios vídeos curtos: mando um vídeo bruto do celular para um bot do Telegram e recebo de volta uma edição vertical cortada e legendada; nada chega ao Instagram, TikTok ou YouTube (via Buffer) antes de eu tocar em Postar. Primeiras execuções na nuvem em dezembro de 2026, nada publicado ainda.",
-    },
-    notes: {
-      en: [
-        "One Claude Haiku call per video plans the edit: title, caption, zooms and which retakes to drop. Its JSON is treated as untrusted input: indexes are range-checked, effects limited to known keys, and the 40% cut cap is enforced in code, not just asked for in the prompt.",
-        "Hitting the model's usage limit defers the job instead of degrading it: it waits in Workers KV with the parsed reset time and a 15-minute cron dispatches it again, so a video is never half-edited.",
-        "The preview message is the state store: title and caption live in the Telegram caption that both the Python job and the Worker parse, so no database holds a video's title or caption between preview and post.",
-        "Silence trimming doesn't eat speech Whisper missed: where the VAD hears speech but Whisper returned no words, that slice is transcribed again on its own, and if it is still empty the audio stays in, uncaptioned.",
-      ],
-      pt: [
-        "Uma chamada ao Claude Haiku por vídeo planeja a edição: título, legenda, zooms e quais regravações tirar. O JSON dele é tratado como entrada não confiável: índices conferidos, efeitos limitados às chaves conhecidas, e o teto de 40% de corte é imposto no código, não só pedido no prompt.",
-        "Bater o limite de uso do modelo adia o job em vez de degradá-lo: ele espera no Workers KV com o horário de reset e um cron de 15 minutos o dispara de novo, então nenhum vídeo sai editado pela metade.",
-        "A mensagem de preview é o próprio estado: título e legenda moram no texto da própria mensagem de preview, que o job em Python e o Worker leem, então nenhum banco guarda o título ou a legenda de um vídeo entre a prévia e a postagem.",
-        "O corte de silêncio não come fala que o Whisper pulou: onde o VAD ouve fala mas o Whisper não devolveu palavras, o trecho é transcrito de novo sozinho, e se continuar vazio o áudio fica, sem legenda.",
-      ],
-    },
-    tools:   ["Cloudflare Workers", "GitHub Actions", "Claude Haiku", "faster-whisper", "ffmpeg"],
-    media:   { kind: "diagram", draw: "postador" },
-    status:  "PERSONAL TOOL",
     year:    "2026",
   },
 ];
