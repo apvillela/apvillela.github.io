@@ -1,4 +1,4 @@
-# apvillela.github.io
+# villela.halos.com.br
 
 Portfolio of Alexandre Villela, backend engineer: async pipelines, serverless infrastructure and LLM agents. Live at **https://villela.halos.com.br** · CV: [alexandre-villela-cv.pdf](https://villela.halos.com.br/alexandre-villela-cv.pdf)
 
