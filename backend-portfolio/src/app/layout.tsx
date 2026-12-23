@@ -19,7 +19,7 @@ const DESCRIPTION =
   "Backend engineer building async pipelines, serverless infrastructure and LLM agents.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://apvillela.github.io"),
+  metadataBase: new URL("https://villela.halos.com.br"),
   alternates: { canonical: "/" },
   title: "Alexandre Villela | Backend Engineer",
   description: DESCRIPTION,
