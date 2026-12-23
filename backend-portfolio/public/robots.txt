@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apvillela.github.io/sitemap.xml
+Sitemap: https://villela.halos.com.br/sitemap.xml

@@ -36,5 +36,5 @@ I build async pipelines, serverless infrastructure and LLM agents, and I design 
 - **[Sentinel](https://github.com/apvillela/aws-ai-agent)**: serverless lead enrichment on AWS wired to HubSpot. One SQS queue with a dead-letter queue; an LLM agent writes the reasoning, a deterministic scorer sets the number.
 
 Open to remote backend/AI contracts · Florianópolis, UTC−3
-[Site](https://apvillela.github.io) · [CV](https://apvillela.github.io/alexandre-villela-cv.pdf) · [LinkedIn](https://linkedin.com/in/alexandre-pereira-villela)
+[Site](https://villela.halos.com.br) · [CV](https://villela.halos.com.br/alexandre-villela-cv.pdf) · [LinkedIn](https://linkedin.com/in/alexandre-pereira-villela)
 ```
