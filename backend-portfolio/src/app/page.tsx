@@ -17,6 +17,7 @@ const ME = {
   email:    "ap.villela10@gmail.com",
   github:   "github.com/apvillela",
   linkedin: "linkedin.com/in/alexandre-pereira-villela",
+  calendly: "calendly.com/ap-villela10/15min",
 };
 
 interface Shot {
@@ -233,7 +234,7 @@ const UI = {
     links: { SRC: "SRC", LIVE: "LIVE" },
     status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRE-LAUNCH", "OPEN SOURCE": "OPEN SOURCE", "PERSONAL TOOL": "PERSONAL TOOL" },
     availability: "LOCATION", availValue: "Florianópolis, Brazil (UTC−3)",
-    cv: "Download CV (PDF)", emailMe: "Email me",
+    cv: "Download CV (PDF)", emailMe: "Email me", book: "Book a 15-min call",
     enlarge: "Enlarge screenshot", close: "Close", pan: "Drag to pan",
     language: "Language", theme: "Theme", light: "Paper", dark: "Blueprint",
     skip: "Skip to content", newTab: "opens in a new tab",
@@ -246,7 +247,7 @@ const UI = {
     links: { SRC: "CÓDIGO", LIVE: "NO AR" },
     status: { HACKATHON: "HACKATHON", "PRE-LAUNCH": "PRÉ-LANÇAMENTO", "OPEN SOURCE": "CÓDIGO ABERTO", "PERSONAL TOOL": "USO PRÓPRIO" },
     availability: "LOCALIZAÇÃO", availValue: "Florianópolis, Brasil (UTC−3)",
-    cv: "Baixar CV em inglês (PDF)", emailMe: "Enviar e-mail",
+    cv: "Baixar CV em inglês (PDF)", emailMe: "Enviar e-mail", book: "Agendar 15 min",
     enlarge: "Ampliar captura", close: "Fechar", pan: "Arraste para mover",
     language: "Idioma", theme: "Tema", light: "Papel", dark: "Planta",
     skip: "Pular para o conteúdo", newTab: "abre em nova aba",
@@ -791,6 +792,9 @@ export default function Home() {
                     <p className="spec-avail-text">{t.availValue}</p>
                     <div className="spec-avail-actions">
                       <a className="spec-avail-cv" href={CV_PATH} type="application/pdf" hrefLang="en" download>{t.cv}</a>
+                      <a href={`https://${ME.calendly}`} target="_blank" rel="noreferrer">
+                        {t.book}<span className="sr-only"> ({t.newTab})</span>
+                      </a>
                       <a href={`mailto:${ME.email}`}>{t.emailMe}</a>
                     </div>
                   </dd>
@@ -870,6 +874,7 @@ export default function Home() {
             <div className="reveal">
               {[
                 { label: "EMAIL",    href: `mailto:${ME.email}`,        text: ME.email    },
+                { label: "CALENDLY", href: `https://${ME.calendly}`,    text: ME.calendly },
                 { label: "GITHUB",   href: `https://${ME.github}`,      text: ME.github   },
                 { label: "LINKEDIN", href: `https://${ME.linkedin}`,    text: ME.linkedin },
               ].map((ref, i) => (
