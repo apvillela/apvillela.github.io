@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og.png source</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@850&family=IBM+Plex+Mono:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background-color: #0F1D36;
+    background-image:
+      linear-gradient(to right, rgba(141, 180, 255, 0.066) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(141, 180, 255, 0.066) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: #E6EAF2;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .frame { position: absolute; inset: 40px; border: 2px solid #E6EAF2; }
+  .brand, .rev { position: absolute; top: 89px; line-height: 24px; }
+  .brand { left: 98px; font-size: 18px; font-weight: 700; letter-spacing: 0.1em; }
+  .rev { right: 100px; font-size: 16px; letter-spacing: 0.19em; margin-right: -0.19em; color: #8A97B2; }
+  h1 {
+    position: absolute; left: 98px; top: 155px;
+    font-family: "Archivo", sans-serif; font-weight: 850; font-size: 135px;
+    line-height: 121px; letter-spacing: -0.025em; text-transform: uppercase;
+  }
+  .band { position: absolute; left: 42px; right: 42px; top: 506px; bottom: 42px; border-top: 2px solid #E6EAF2; display: flex; }
+  .band div { padding: 16px 0 0 22px; border-right: 1px solid #2B3C5E; }
+  .band div:nth-child(1) { width: 361px; }
+  .band div:nth-child(2) { width: 328px; }
+  .band div:nth-child(3) { flex: 1; border-right: 0; }
+  dt { font-size: 11px; line-height: 16px; letter-spacing: 0.32em; color: #8A97B2; }
+  dd { margin-top: 6px; font-size: 20px; line-height: 26px; font-weight: 600; }
+  .band div:nth-child(3) dd { color: #8DB4FF; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <p class="brand">APV/PORTFOLIO</p>
+  <p class="rev">REV. 2026.12</p>
+  <h1>Alexandre<br>Villela</h1>
+  <dl class="band">
+    <div><dt>ROLE</dt><dd>Backend Engineer</dd></div>
+    <div><dt>MAINTAINER</dt><dd>apvillela</dd></div>
+    <div><dt>SHEET</dt><dd>villela.halos.com.br</dd></div>
+  </dl>
+</body>
+</html>

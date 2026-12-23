@@ -9,7 +9,7 @@ Personal portfolio website for Alexandre Villela (handle: `apvillela`). Brutalis
 | Framework | Next.js (TypeScript) |
 | Styling | Tailwind CSS + PostCSS |
 | Content | Static — no CMS |
-| Hosting | TBD (static export or Vercel) |
+| Hosting | GitHub Pages (static export), custom domain `villela.halos.com.br` |
 
 ## Key Rules
 
@@ -39,6 +39,7 @@ backend-portfolio/
 | Build | `cd backend-portfolio && npm run build` |
 | Lint | `cd backend-portfolio && npm run lint` |
 | Regenerate CV PDF | `cd backend-portfolio && google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=public/alexandre-villela-cv.pdf cv/alexandre-villela-cv.html` (must stay 1 page: `pdfinfo` Pages: 1) |
+| Regenerate `og.png` | `cd backend-portfolio && google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1200,630 --screenshot=public/og.png og.html` (source is `og.html`; needs network for the fonts) |
 
 ## Design Constraints
 - When doing UI work, use the `ui-overhaul` skill or `frontend-design` skill
